@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Flexbox Responsivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Galeria Flexbox</h1>
+    </header>
+
+    <main>
+        <section class="container primary">
+            <div class="box color-1">1</div>
+            <div class="box color-2">2</div>
+            <div class="box color-3">3</div>
+        </section>
+
+        <section class="container secondary">
+            <div class="box color-4">4</div>
+            <div class="box color-5">5</div>
+            <div class="box color-6">6</div>
+            <div class="box color-1">7</div>
+            <div class="box color-2">8</div>
+            <div class="box color-3">9</div>
+        </section>
+    </main>
+
+</body>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: #f0f2f5;
+    /* Fonte Customizada */
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 30px;
+    color: #333;
+    text-align: center;
+}
+
+/* Configuração do Flex Container */
+.container {
+    display: flex;
+    flex-wrap: wrap;       /* Quebra de linha em telas pequenas */
+    justify-content: center; /* Alinhamento horizontal central */
+    align-items: center;     /* Alinhamento vertical central */
+    gap: 20px;               /* Espaçamento entre os elementos */
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 50px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* Estilo das Caixas (Items) */
+.box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-radius: 8px;
+    transition: transform 0.2s ease;
+}
+
+.box:hover {
+    transform: scale(1.05);
+}
+
+/* Cores das Caixas */
+.color-1 { background-color: #ff5e57; }
+.color-2 { background-color: #485460; }
+.color-3 { background-color: #05c46b; }
+.color-4 { background-color: #ffa801; }
+.color-5 { background-color: #1e90ff; }
+.color-6 { background-color: #ef5777; }
+
+/* Responsividade adicional */
+@media (max-width: 480px) {
+    .box {
+        width: 100%; /* Em telas muito pequenas, as caixas ocupam a largura toda */
+        height: 100px;
+    }
+}
